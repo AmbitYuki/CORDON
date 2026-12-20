@@ -1,0 +1,8 @@
+[study]
+scenarios = ["S6"]
+variants = ["uavgent", "llm2swarm", "cordon"]
+seeds = [7, 19, 34, 58, 91]
+sizes = [4, 8, 12, 16, 24]
+episodes = 40
+bootstrap = 10000
+timing = true

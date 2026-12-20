@@ -1,0 +1,7 @@
+[study]
+scenarios = ["S1", "S2", "S3", "S4", "S5", "S6"]
+variants = ["mpc_cbf", "gcbf_plus", "macpo", "llm_waypoints", "semfilter_llm", "uavgent", "llm2swarm", "cordon"]
+seeds = [7, 19, 34, 58, 91]
+episodes = 40
+seconds = 120.0
+bootstrap = 10000

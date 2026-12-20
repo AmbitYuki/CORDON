@@ -1,0 +1,12 @@
+[model]
+backend = "transformers"
+top_m = 8
+device_map = "cpu"
+dtype = "float32"
+quantize = []
+
+[model.models]
+deliberative = "./weights/Qwen2.5-0.5B-Instruct"
+remote = "./weights/Qwen2.5-0.5B-Instruct"
+onboard = "./weights/Qwen2.5-0.5B-Instruct"
+local = "./weights/Qwen2.5-0.5B-Instruct"

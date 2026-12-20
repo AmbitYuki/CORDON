@@ -1,0 +1,8 @@
+[study]
+scenarios = ["S6"]
+variants = ["cordon"]
+seeds = [7]
+sizes = [4, 8, 12, 16, 24]
+episodes = 1
+seconds = 4.0
+bootstrap = 0

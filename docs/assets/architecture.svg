@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1152" height="660" viewBox="0 0 1152 660" role="img" aria-labelledby="title desc">
+  <title id="title">CORDON parallel cognition and 20 Hz control</title>
+  <desc id="desc">The scene graph feeds asynchronous Qwen workers and an analytic hedge. At every control tick the buffer compiler re-anchors active directives on a physics-based safety floor. Model predictive control proposes an input and an independent high-order barrier filter checks the input against the same physical floor.</desc>
+  <defs>
+    <style>
+      text { font-family: Inter, "Helvetica Neue", Arial, "Liberation Sans", sans-serif; fill: #182843; }
+      .head { font-size: 29px; font-weight: 700; letter-spacing: -.5px; }
+      .clock { font-size: 18px; font-weight: 700; letter-spacing: 1.4px; }
+      .name { font-size: 23px; font-weight: 700; letter-spacing: -.2px; }
+      .body { font-size: 19px; fill: #41506a; }
+      .hint { font-size: 18px; font-weight: 600; }
+      .indigo { fill: #4846a8; }
+      .teal { fill: #006f69; }
+      .amber { fill: #964407; }
+      .white { fill: #ffffff; }
+      .panel { fill: #ffffff; stroke-width: 1.6; }
+      .up { stroke: #c8ceec; }
+      .down { stroke: #acd7d3; }
+      .line { stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+      .info { stroke: #595ab8; marker-end: url(#indigoArrow); }
+      .safety { stroke: #07817a; marker-end: url(#tealArrow); }
+      .early { stroke: #bb5d13; marker-end: url(#amberArrow); }
+      .signal { stroke: #364b68; marker-end: url(#slateArrow); }
+    </style>
+    <marker id="indigoArrow" viewBox="0 0 10 10" refX="9.3" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#595ab8"/></marker>
+    <marker id="tealArrow" viewBox="0 0 10 10" refX="9.3" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#07817a"/></marker>
+    <marker id="amberArrow" viewBox="0 0 10 10" refX="9.3" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#bb5d13"/></marker>
+    <marker id="slateArrow" viewBox="0 0 10 10" refX="9.3" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#364b68"/></marker>
+  </defs>
+
+  <rect width="1152" height="660" rx="20" fill="#fafbfd"/>
+  <path d="M20 0H1132Q1152 0 1152 20V295H0V20Q0 0 20 0" fill="#f0f1fc"/>
+  <path d="M0 333H1152V640Q1152 660 1132 660H20Q0 660 0 640Z" fill="#eaf7f5"/>
+
+  <g transform="translate(35 29)" class="line" stroke="#534fba">
+    <path d="M0 0H15M27 0H38M0 9H7M18 9H38M0 18H21M33 18H38"/>
+    <g fill="#534fba" stroke="none"><circle cx="21" r="3.5"/><circle cx="12" cy="9" r="3.5"/><circle cx="27" cy="18" r="3.5"/></g>
+  </g>
+  <text x="90" y="48" class="head">Parallel cognition</text>
+  <text x="1118" y="45" text-anchor="end" class="clock indigo">ASYNCHRONOUS  ·  EVENTS + 2 s PERIOD</text>
+
+  <rect x="34" y="72" width="238" height="198" rx="13" class="panel up"/>
+  <rect x="332" y="72" width="447" height="126" rx="13" class="panel up"/>
+  <rect x="332" y="212" width="447" height="58" rx="13" fill="#fff4df" stroke="#eac27c" stroke-width="1.6"/>
+  <rect x="839" y="72" width="279" height="198" rx="13" class="panel up"/>
+  <g class="line">
+    <path d="M273 136H329" class="info"/>
+    <path d="M273 241H329" class="early"/>
+    <path d="M780 136H836" class="info"/>
+    <path d="M780 241H836" class="early"/>
+  </g>
+
+  <g transform="translate(153 120)">
+    <path d="M-54 8 -28 -20 0 0 27 18 55 -10M-54 8 0 0 55 -10M-28 -20 27 18" stroke="#9faae4" stroke-width="2.5" fill="none"/>
+    <g fill="#645ec8" stroke="#ffffff" stroke-width="2">
+      <circle cx="-54" cy="8" r="7"/><circle cx="-28" cy="-20" r="7"/><circle cx="27" cy="18" r="7"/><circle cx="55" cy="-10" r="7"/>
+    </g>
+    <circle r="13" fill="#e4e4fd"/><circle r="7" fill="#353b99"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="153" y="179" class="name">Scene graph</text>
+    <text x="153" y="212" class="body">Entities, relations</text>
+    <text x="153" y="238" class="body">Time to contact</text>
+  </g>
+
+  <text x="555" y="105" text-anchor="middle" class="name">Deadline-aware Qwen2.5 dispatch</text>
+  <path d="M350 118H761M482 132V182M627 132V182" stroke="#d9dcf2" stroke-width="1.5"/>
+  <g text-anchor="middle">
+    <text x="409" y="151" class="name indigo">32B</text>
+    <text x="409" y="179" class="body">Global</text>
+    <text x="555" y="151" class="name indigo">7B</text>
+    <text x="555" y="179" class="body">Remote</text>
+    <text x="701" y="151" class="name indigo">1.5B</text>
+    <text x="701" y="179" class="body">Onboard</text>
+  </g>
+  <path d="M366 224 350 244 361 244 357 258 375 237 364 237Z" fill="#bd5b0b"/>
+  <text x="386" y="248" class="name amber">Analytic hedge</text>
+  <text x="755" y="247" text-anchor="end" class="body amber">While decoding</text>
+
+  <g transform="translate(978 119)" stroke="#5657ab" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-35 2V-16L-13 -5V12Z" fill="#efeffd"/>
+    <path d="M-35 2 -35 13 -13 24 -13 12M-13 -5 9 -16" stroke="#d28742"/>
+    <path d="M-13 12 9 1V-16M-13 24 9 13V1"/>
+    <circle cx="21" cy="7" r="16" fill="#f4f4ff"/>
+    <path d="M21 -3V8L28 11"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="978" y="177" class="name">Directive store</text>
+    <text x="978" y="207" class="body">Calibrated buffers</text>
+    <text x="978" y="234" class="body">Merge + TTL decay</text>
+  </g>
+
+  <g class="line">
+    <path d="M153 271V397" class="safety"/>
+    <path d="M978 271V300Q978 314 964 314H469Q455 314 455 328V397" stroke-dasharray="8 7" class="info"/>
+  </g>
+  <text x="168" y="371" class="hint teal">Live estimates</text>
+  <text x="470" y="371" class="hint indigo">Active directives</text>
+  <text x="746" y="373" class="head">Control loop</text>
+  <text x="1118" y="371" text-anchor="end" class="clock teal">20 Hz  ·  50 ms</text>
+
+  <rect x="34" y="400" width="238" height="176" rx="13" class="panel down"/>
+  <rect x="332" y="400" width="246" height="176" rx="13" class="panel down"/>
+  <rect x="638" y="400" width="204" height="176" rx="13" class="panel down"/>
+  <rect x="902" y="400" width="216" height="176" rx="13" fill="#123854"/>
+  <g class="line">
+    <path d="M273 488H329" class="safety"/>
+    <path d="M579 488H635" class="signal"/>
+    <path d="M843 488H899" class="signal"/>
+    <path d="M153 577V603Q153 618 168 618H405" stroke="#07817a"/>
+    <path d="M756 618H995Q1010 618 1010 603V579" class="safety"/>
+  </g>
+  <text x="580" y="624" text-anchor="middle" class="hint teal">Independent physical constraints</text>
+
+  <g transform="translate(153 443) rotate(-14)">
+    <ellipse rx="45" ry="20" fill="#d5f1ed" stroke="#007b73" stroke-width="2.5"/>
+    <ellipse rx="20" ry="9" fill="#128a84"/>
+    <path d="M-50 0H50M0 -24V24" stroke="#26716b" stroke-width="1.4" stroke-dasharray="3 4"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="153" y="500" class="name">Physical floor</text>
+    <text x="153" y="530" class="body">Size + uncertainty</text>
+    <text x="153" y="555" class="body">Tracking margin</text>
+  </g>
+
+  <g transform="translate(455 443) rotate(-14)">
+    <ellipse rx="59" ry="26" fill="#eeeefb" stroke="#5657af" stroke-width="2.5" stroke-dasharray="5 3"/>
+    <ellipse rx="37" ry="15" fill="#c9eee9" stroke="#007b73" stroke-width="2.5"/>
+    <ellipse rx="16" ry="7" fill="#128a84"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="455" y="500" class="name">Buffer compiler</text>
+    <text x="455" y="530" class="body">Re-anchor on floor</text>
+    <text x="455" y="555" class="body">Feasibility ladder</text>
+  </g>
+
+  <g transform="translate(740 443)">
+    <ellipse cx="0" cy="4" rx="18" ry="13" fill="#d9e5ea" stroke="#8aa0b5" stroke-width="1.5"/>
+    <path d="M-54 18Q-40 14 -32 -1T-4 -21Q8 -24 23 -10T54 -5" fill="none" stroke="#117b77" stroke-width="3"/>
+    <g fill="#0b7873"><circle cx="-54" cy="18" r="5"/><circle cx="-32" cy="-1" r="4"/><circle cx="-4" cy="-21" r="4"/><circle cx="23" cy="-10" r="4"/><circle cx="54" cy="-5" r="5"/></g>
+  </g>
+  <g text-anchor="middle">
+    <text x="740" y="500" class="name">MPC</text>
+    <text x="740" y="530" class="body">2 s horizon</text>
+    <text x="740" y="555" class="body">Nominal input</text>
+  </g>
+
+  <g transform="translate(1010 442)" class="line">
+    <path d="M0 -25Q10 -19 21 -18V-4Q21 14 0 25Q-21 14 -21 -4V-18Q-10 -19 0 -25Z" stroke="#85e4cd" fill="#185068"/>
+    <path d="M-9 0 -2 7 11 -7" stroke="#ffffff"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="1010" y="500" class="name white">HOCBF filter</text>
+    <text x="1010" y="530" class="body white">Project input</text>
+    <text x="1010" y="555" class="body white">Apply control</text>
+  </g>
+</svg>

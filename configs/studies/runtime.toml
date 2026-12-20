@@ -1,0 +1,6 @@
+[study]
+scenarios = ["S6"]
+seeds = [7]
+variants = ["cordon", "hedge_only", "no_hedge", "no_reflex", "no_deliberation", "no_onboard", "no_ladder", "quantile", "mode", "fixed_dispatch", "lww", "no_filter"]
+seconds = 120.0
+bootstrap = 0

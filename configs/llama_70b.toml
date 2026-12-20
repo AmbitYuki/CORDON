@@ -1,0 +1,12 @@
+[model]
+backend = "transformers"
+top_m = 8
+device_map = "auto"
+dtype = "auto"
+quantize = ["onboard", "local"]
+
+[model.models]
+deliberative = "./weights/Llama-3.1-70B-Instruct"
+remote = "./weights/Llama-3.1-8B-Instruct"
+onboard = "./weights/Qwen2.5-1.5B-Instruct"
+local = "./weights/Qwen2.5-3B-Instruct"

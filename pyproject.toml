@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cordon-repro"
+version = "2.0.0"
+description = "Reproducible semantic-buffer planning and parallel cognition experiments for simulated swarms"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26,<3", "scipy>=1.11,<2", "clarabel>=0.10,<0.12", "matplotlib>=3.8,<4"]
+
+[project.optional-dependencies]
+docs = ["Markdown>=3.8,<4", "latex2mathml>=3.81,<4"]
+test = ["pytest>=8,<10", "ruff>=0.11"]
+learned = ["torch>=2.4"]
+models = ["torch>=2.4", "transformers>=4.51,<5", "accelerate>=1", "safetensors>=0.5", "huggingface-hub>=0.30,<1"]
+quantization = ["bitsandbytes>=0.45"]
+all = ["torch>=2.4", "transformers>=4.51,<5", "accelerate>=1", "safetensors>=0.5", "huggingface-hub>=0.30,<1", "pytest>=8,<10", "ruff>=0.11"]
+
+[project.scripts]
+cordon = "cordon.cli:main"
+cordon-paper = "cordon.paper.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["cordon*"]
+
+[tool.setuptools.package-data]
+"cordon.reporting.tables" = ["data/*.csv"]
+"cordon.resources" = ["*.json", "*.toml","*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.setuptools.data-files]
+"share/cordon-repro/configs" = ["configs/*.toml"]
+"share/cordon-repro/configs/studies" = ["configs/studies/*.toml"]

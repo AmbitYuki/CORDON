@@ -1,0 +1,8 @@
+[study]
+scenarios = ["S6"]
+variants = ["uavgent", "llm2swarm", "no_hedge", "no_reflex", "cordon"]
+seeds = [7, 19, 34, 58, 91]
+episodes = 40
+bootstrap = 10000
+events = true
+faults = ["none", "outage"]

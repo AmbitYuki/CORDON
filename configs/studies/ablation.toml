@@ -1,0 +1,6 @@
+[study]
+scenarios = ["S6"]
+variants = ["cordon", "hedge_only", "no_dominance", "no_filter", "no_floor", "quantile", "mode", "no_grammar", "no_ladder", "no_salience", "no_hedge", "no_reflex", "no_deliberation", "fixed_dispatch", "lww", "no_reanchor", "no_decay", "no_onboard"]
+seeds = [7, 19, 34, 58, 91]
+episodes = 40
+bootstrap = 10000

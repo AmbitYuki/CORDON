@@ -1,0 +1,7 @@
+[study]
+scenarios = ["S1", "S2", "S3", "S4", "S5", "S6"]
+variants = ["cordon", "mpc_cbf"]
+seeds = [7,19,34]
+episodes = 1
+seconds = 120.0
+bootstrap = 0

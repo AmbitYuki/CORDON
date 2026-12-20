@@ -1,0 +1,7 @@
+[study]
+scenarios = ["S6"]
+seeds = [7]
+variants = ["cordon"]
+faults = ["none","shrink","inject","corrupt","latency","outage"]
+seconds = 120.0
+bootstrap = 0

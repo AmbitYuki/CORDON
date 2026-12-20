@@ -1,0 +1,9 @@
+[control]
+horizon = 12
+iterations = 1
+
+[experiment]
+plan_stride = 2
+check_stride = 10
+trace_stride = 2
+seconds = 120.0

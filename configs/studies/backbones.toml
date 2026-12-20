@@ -1,0 +1,6 @@
+[study]
+scenarios = ["S6"]
+variants = ["cordon", "semfilter_llm", "no_grammar"]
+seeds = [7, 19, 34, 58, 91]
+episodes = 40
+bootstrap = 10000
