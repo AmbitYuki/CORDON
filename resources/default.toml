@@ -1,0 +1,61 @@
+[platform]
+dt = 0.05
+radius = 0.14
+amax = 4.0
+vmax = 2.0
+zlo = 0.35
+zhi = 4.0
+
+[simulation]
+goal_tolerance = 0.45
+position_noise = 0.05
+velocity_noise = 0.10
+wind_std = 0.08
+thrust_lag = 0.12
+
+[control]
+horizon = 20
+step = 0.1
+iterations = 2
+alpha1 = 2.0
+alpha2 = 3.0
+filter_range = 5.0
+
+[geometry]
+tracking = 0.045
+confidence = 0.95
+cap = 3.0
+beads = 16
+spacing = 0.45
+
+[cognition]
+period = 2.0
+slots = 4
+trigger = 3.0
+hedge = true
+reflex = true
+deliberation = true
+onboard = true
+decay = 2.0
+fault = "none"
+fault_rate = 0.3
+hedge_delay = 0.059
+
+[model]
+backend = "surrogate"
+top_m = 8
+epsilon = 0.10
+mode = "conformal"
+factors = "table8"
+
+[experiment]
+seconds = 120.0
+plan_stride = 1
+check_stride = 1
+trace_stride = 2
+filter = true
+ladder = true
+
+[learning]
+checkpoint_dir = "runs/checkpoints"
+device = "cpu"

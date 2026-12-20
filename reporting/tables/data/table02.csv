@@ -1,0 +1,6 @@
+component,domain,join,effect
+Buffers B_k,Ellipsoids at or above the floor,Union,Avoid every retained region
+Speed limit,"(0, v_max]",Minimum,Bound velocity norm from above
+Minimum altitude,"[z_lo, z_hi]",Maximum,Bound height from below
+Precedence Y,Directed pairs with gate identifier,Union,Add virtual holding region
+Route hint,Waypoint sequence,LWW,Set tracking reference

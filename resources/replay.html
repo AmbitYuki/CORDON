@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CORDON · Flight replay</title>
+<style>
+:root{
+  font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:#143149;background:#eff4f6;--teal:#076e69;--muted:#50697b;--line:#d7e2e7;
+  font-variant-numeric:tabular-nums;
+}
+*{box-sizing:border-box}
+body{margin:0}
+main{width:min(100%,1380px);margin:auto;padding:28px clamp(16px,3.2vw,46px) 22px}
+header,.line,.controls,.legend,.brand,.source{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.line{justify-content:space-between}
+header{margin-bottom:19px}
+.brand{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.18em;color:var(--teal)}
+.brand svg{width:28px;height:18px}
+h1{font-size:clamp(26px,2.45vw,35px);letter-spacing:-.04em;line-height:1.16;margin:6px 0}
+h2{font-size:17px;letter-spacing:-.02em;line-height:1.3;margin:0}
+small,.hint,#meta,footer{color:var(--muted);font-size:13px}
+#meta{line-height:1.8}
+.source{border:1px solid #b9d9d6;background:#e2f4f0;color:#09635f;padding:6px 11px;border-radius:7px;font-size:13px;font-weight:600}
+.source:before{content:"";width:7px;height:7px;background:var(--teal);border-radius:100%}
+.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:18px 21px;min-width:0;box-shadow:0 3px 9px #14314905}
+.layout{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(322px,1fr);gap:16px;margin-top:16px;align-items:stretch}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:16px 22px}
+.kpis>div+div{border-left:1px solid var(--line);padding-left:clamp(10px,1.9vw,28px)}
+.kpis b{font-weight:650;font-size:clamp(20px,1.95vw,26px);line-height:1.35;display:block;letter-spacing:-.025em}
+.kpis small{display:block;margin-bottom:3px}
+.success{color:var(--teal)}
+.collision{color:#ae3435}
+.timeout{color:#965908}
+button,select{font:inherit;font-size:14px;color:inherit;cursor:pointer;background:white;border:1px solid #bdd0da;border-radius:7px;padding:7px 12px;min-height:38px}
+button:hover:not(:disabled),select:hover{background:#edf7f7}
+button:disabled{color:#7790a1;background:#f8fafb;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #078e87;outline-offset:2px}
+button.primary{background:var(--teal);border-color:var(--teal);color:white;min-width:84px;font-weight:600}
+button.primary:hover:not(:disabled){background:#065c58}
+input{accent-color:var(--teal);width:100%;cursor:pointer;margin:0;min-height:24px}
+#flight{display:block;width:100%;height:clamp(320px,30.5vw,425px);margin:10px 0 12px;background:#f8fbfc;border-radius:7px}
+#strip{display:block;width:100%;height:92px;cursor:crosshair;margin:8px 0 0}
+#plane,#stamp,#margin{font:13px/1.5 ui-monospace,monospace}
+#margin{font-weight:bold;color:var(--teal)}
+.legend{gap:5px 15px;color:#425f73;font-size:12px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:15px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px}
+.legend .goal{border:1.5px solid #35566f}
+.legend .target{width:16px;height:0;border-bottom:2px dashed #35566f}
+.controls{margin-top:8px;gap:7px}
+.controls output{margin-left:auto;white-space:nowrap}
+aside{display:flex;flex-direction:column}
+#unit{font-weight:600}
+dl{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px 8px;margin:16px 0;color:var(--muted);font-size:13px}
+dt,dd{overflow-wrap:anywhere}
+dd{margin:0;text-align:right;color:#143149;font-weight:550}
+hr{height:1px;width:100%;border:0;background:var(--line);margin:2px 0 14px}
+.hint{margin:7px 0 4px}
+#events{flex:1 1 200px;min-height:175px;overflow-y:auto;margin-top:4px;overscroll-behavior:contain}
+.event{display:grid;grid-template-columns:1fr auto;gap:3px 7px;text-align:left;width:100%;font-size:13px;padding:10px 6px;border-width:0 0 1px;border-color:var(--line);border-radius:0}
+.event:focus-visible{outline-offset:-3px}
+.event[aria-current="true"]{background:#e9f6f3;box-shadow:inset 3px 0 0 var(--teal)}
+.event strong{font-weight:600}
+.event time{font:13px/1.5 ui-monospace,monospace;color:var(--teal)}
+.event small{grid-column:1/-1;font-size:12px}
+footer{padding:17px 0;line-height:1.65}
+@media(min-width:941px) and (max-height:990px){
+  main{padding-top:17px}
+  header{margin-bottom:12px}
+  h1{font-size:28px;margin:3px 0}
+  .kpis{padding-block:11px}
+  .panel{padding-block:13px}
+  .layout{margin-top:12px}
+  #flight{height:clamp(268px,calc(100vh - 515px),390px);margin-block:7px}
+  .legend{margin-bottom:9px;padding-bottom:8px}
+  #strip{height:73px}
+  .controls{margin-top:3px}
+  dl{margin-block:12px;row-gap:8px}
+  #events{min-height:132px;flex-basis:132px}
+}
+@media(max-width:940px){
+  .kpis>div+div{padding-left:10px}
+  .kpis small{font-size:12px}
+  main{padding:20px 16px}
+  .layout{grid-template-columns:1fr}
+  aside.panel{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;grid-template-rows:auto auto 1fr}
+  aside hr{display:none}
+  dl{grid-column:1;grid-row:2/4}
+  #events{max-height:220px}
+  #flight{height:clamp(290px,50vw,400px)}
+}
+@media(max-width:680px){
+  main{padding:16px 12px}
+  header{gap:9px;margin-bottom:13px}
+  #meta{font-size:12px}
+  .panel{padding:14px}
+  .source{font-size:12px;padding:4px 10px}
+  .kpis{grid-template-columns:1fr 1fr;gap:10px 12px}
+  .kpis>div+div{padding:0;border:0}
+  .kpis>div:first-child{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:9px}
+  .kpis small{font-size:12px;margin:0}
+  .kpis b{font-size:19px}
+  #flight{height:clamp(180px,55vw,315px)}
+  .legend{gap:4px 12px}
+  .controls{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:5px}
+  .controls button,.controls select{font-size:13px;min-width:0;padding:7px 5px}
+  .controls output{grid-column:1/-1;text-align:center;margin:4px auto 0}
+  button,select{min-height:41px}
+  h2{font-size:16px}
+  aside.panel{display:flex}
+  aside hr{display:block}
+  #events{max-height:295px;flex-basis:auto;min-height:0}
+  #margin,#plane{font-size:12px}
+  footer{font-size:12px}
+}
+@media(max-width:357px){
+  .controls button span{display:none}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div>
+    <div class="brand">
+      <svg viewBox="0 0 28 18" aria-hidden="true"><path d="m2 12 9-9 6 12 9-9" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><circle cx="2" cy="12" r="2"/><circle cx="11" cy="3" r="2.5"/><circle cx="17" cy="15" r="2.5"/><circle cx="26" cy="6" r="2"/></g></svg>
+      CORDON
+    </div>
+    <h1>Flight replay</h1>
+    <div id="meta"></div>
+  </div>
+  <div id="source" class="source"></div>
+</header>
+<section class="panel kpis" id="kpis" aria-label="Episode summary"></section>
+<div class="layout">
+<section class="panel" aria-label="Flight paths and playback">
+  <div class="line"><h2>Flight paths</h2><small id="plane">Top view · x / y (m)</small></div>
+  <canvas id="flight" aria-label="UAV positions and paths projected onto the horizontal plane"></canvas>
+  <div class="legend" id="legend">
+    <span><i class="goal"></i>Goal</span><span><i class="target"></i>Reference</span>
+  </div>
+  <div class="line"><h2>Minimum clearance</h2><output id="margin"></output></div>
+  <canvas id="strip" aria-label="Minimum fleet clearance over time. Use the slider below to seek."></canvas>
+  <input id="timeline" type="range" min="0" value="0" step="1" aria-label="Playback position">
+  <div class="controls">
+    <button class="primary" id="play">Play</button>
+    <button id="prev" aria-label="Previous frame">−1 <span>frame</span></button>
+    <button id="next" aria-label="Next frame">+1 <span>frame</span></button>
+    <select id="rate" aria-label="Playback speed">
+      <option>0.5×</option><option>1×</option><option selected>2×</option><option>5×</option>
+    </select>
+    <output id="stamp" aria-label="Elapsed time and total duration"></output>
+  </div>
+</section>
+<aside class="panel">
+  <div class="line"><h2>UAV status</h2><select id="unit" aria-label="Selected UAV"></select></div>
+  <dl id="diagnostics"></dl>
+  <hr>
+  <div class="line"><h2>Event log</h2>
+    <select id="scope" aria-label="Filter events">
+      <option>All UAVs</option><option>Selected UAV</option>
+    </select>
+  </div>
+  <p class="hint">Select an event to jump to that point.</p>
+  <div id="events"></div>
+</aside>
+</div>
+<footer>Distances are in meters. The dashed line connects the selected UAV to its current reference point.
+Each frame pairs the updated positions with diagnostics from the preceding control step.
+Protection delays use the simulation clock.</footer>
+</main>
+<script id="records" type="application/json">__FLIGHT_RECORDS__</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const data = JSON.parse($("records").textContent);
+const {frames, agents, goals, features, events, summary} = data;
+const end = frames.length - 1;
+const colors = ["#105993","#087d68","#b84c1d","#7649ab","#037da7","#b13e78","#92721b","#3f7048"];
+const kinds = {
+  building:["Building","#697d93"], gust:["Gust zone","#bd841a"], intruder:["Intruder","#c94740"],
+  ground:["Ground vehicle","#b56436"], gate:["Gate","#198660"]
+};
+const phases = {
+  land:"Heading to goal", standby:"Standby", queue:"Gate queue", exit:"Leaving gate",
+  approach:"Approach", hint:"Route hint", transit:"Crossing gate", align:"Gate alignment", no_go:"Holding"
+};
+const eventNames = {
+  peer:"UAV proximity", intruder:"Intruder", closing:"Closing distance", gate_queue:"Gate queue",
+  cut_in:"Cut-in", gust_entry:"Gust entry", gust_approach:"Gust approach", link_loss:"Link loss"
+};
+const endpoints = {remote:"Remote reflex", onboard:"Onboard reflex", deliberative:"Deliberative"};
+const scenarios = {S1:"Static",S2:"Traffic",S3:"Intruder",S4:"Gates",S5:"Gust",S6:"Mixed"};
+const methods = {
+  cordon:"CORDON", mpc_cbf:"MPC-CBF", gcbf_plus:"GCBF+", macpo:"MACPO", uavgent:"UAVGENT",
+  llm2swarm:"LLM2Swarm", llm_waypoints:"LLM-Waypoints", semfilter_llm:"SemFilter-LLM"
+};
+const show = (value, digits = 2, unit = "") =>
+  Number.isFinite(value) ? value.toFixed(digits) + (unit ? " " + unit : "") : "—";
+const label = value => value ? value.replaceAll("_"," ").replace(/([a-z])([A-Z])/g,"$1 $2")
+  .replace(/^./, c => c.toUpperCase()) : "—";
+
+function add(parent, tag, text) {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  parent.append(el);
+  return el;
+}
+
+const scenario = [summary.scenario, scenarios[summary.scenario]].filter(Boolean).join(" ");
+$("meta").textContent = [
+  scenario, methods[summary.variant] || label(summary.variant), "Seed " + summary.seed,
+  agents.length + (agents.length === 1 ? " UAV" : " UAVs"),
+  summary.fault === "none" ? "No injected faults" : "Fault injection · " + label(summary.fault)
+].join("  ·  ");
+$("source").textContent = (summary.backend === "surrogate" ? "Surrogate model" :
+  summary.backend === "transformers" ? "Local language model" : label(summary.backend)) + " · Simulation";
+
+for (const [name,value] of [
+  ["Outcome",label(summary.outcome)], ["Duration",show(summary.duration,2,"s")],
+  ["Minimum clearance",show(summary.dmin,3,"m")], ["Gate passages",summary.gate_passes],
+  ["Filter corrections",summary.corrections]
+]) {
+  const metric = add($("kpis"),"div","");
+  add(metric,"small",name);
+  const entry = add(metric,"b",value);
+  if (name === "Outcome") entry.className = summary.outcome;
+}
+for (const [kind,[name,color]] of Object.entries(kinds)) {
+  if (!Object.values(features).some(obj => obj.kind === kind)) continue;
+  const item = add($("legend"),"span",name);
+  const key = document.createElement("i");
+  key.style.backgroundColor = color;
+  item.prepend(key);
+}
+agents.forEach(id => add($("unit"),"option",id));
+
+const positions = frames.flatMap(frame => agents.map(id => frame.p[id])).concat(Object.values(goals));
+const extent = positions.reduce((b,p) => ({
+  left: Math.min(b.left,p[0]-1.25), right: Math.max(b.right,p[0]+1.25),
+  halfHeight: Math.max(b.halfHeight,Math.abs(p[1])+1.25)
+}), {left:-1.6,right:1.6,halfHeight:7.6});
+const clearance = frames.map(frame => frame.clearance);
+const maxClearance = clearance.reduce((m,v) => Number.isFinite(v) ? Math.max(m,v) : m,0.1) * 1.08;
+let index = Math.floor(frames.length * 0.31);
+let playing = false, lastTime = 0, elapsed = 0, request = 0;
+let markers = [];
+
+function context(id) {
+  const canvas = $(id), width = canvas.clientWidth, height = canvas.clientHeight;
+  const ratio = window.devicePixelRatio || 1;
+  canvas.width = Math.round(width * ratio);
+  canvas.height = Math.round(height * ratio);
+  const g = canvas.getContext("2d");
+  g.scale(ratio,ratio);
+  g.lineJoin = g.lineCap = "round";
+  g.font = "12px ui-monospace, monospace";
+  return [g,width,height];
+}
+
+function drawMap(frame, selected) {
+  const [g,w,h] = context("flight");
+  const {left,right,halfHeight} = extent;
+  const compact = w < 490;
+  const s = Math.min((w-42)/(right-left),(h-32)/(2*halfHeight));
+  const tx = x => (w+14)/2 + (x-(right+left)/2)*s;
+  const ty = y => (h-12)/2 - y*s;
+  const baseline = ty(-halfHeight);
+  function stroke(x1,y1,x2,y2,color,width = 1) {
+    g.strokeStyle = color;
+    g.lineWidth = width;
+    g.beginPath(); g.moveTo(x1,y1); g.lineTo(x2,y2); g.stroke();
+  }
+  function circle(x,y,r,color) {
+    g.fillStyle = color;
+    g.beginPath(); g.arc(x,y,r,0,2*Math.PI); g.fill();
+  }
+  g.fillStyle = "#50697b";
+  g.textAlign = "center";
+  for (let n = 0; n < right; n += 4) {
+    stroke(tx(n),ty(halfHeight),tx(n),baseline,"#dce6ec");
+    g.fillText(n,tx(n),baseline+15);
+  }
+  g.textAlign = "right";
+  for (let n = -Math.floor(halfHeight/3)*3; n <= halfHeight; n += 3) {
+    stroke(tx(left),ty(n),tx(right),ty(n),"#dce6ec");
+    g.fillText(n,tx(left)-6,ty(n)+4);
+  }
+  g.textAlign = "center";
+  g.save();
+  g.beginPath(); g.rect(tx(left)-4,ty(halfHeight)-4,s*(right-left)+8,s*2*halfHeight+8); g.clip();
+  for (const [key,obj] of Object.entries(features)) {
+    const p = frame.p[key], x = tx(p[0]), y = ty(p[1]), color = kinds[obj.kind][1];
+    if (obj.kind === "gate") {
+      const dx = -obj.normal[1]*obj.diameter*s/2, dy = -obj.normal[0]*obj.diameter*s/2;
+      g.setLineDash([3,4]);
+      stroke(x-dx,y-dy,x+dx,y+dy,color,2);
+      g.setLineDash([]);
+      circle(x-dx,y-dy,3,color);
+      circle(x+dx,y+dy,3,color);
+    } else {
+      g.fillStyle = color+"32"; g.strokeStyle = color; g.lineWidth = 1.2;
+      g.beginPath(); g.ellipse(x,y,obj.rx*s,obj.ry*s,-obj.angle,0,Math.PI*2); g.fill(); g.stroke();
+    }
+    if (!compact) {
+      g.fillStyle = color;
+      g.fillText(key,x,y-9);
+    }
+  }
+  markers = [];
+  const ordered = agents.filter(id => id !== selected).concat(selected);
+  for (const id of ordered) {
+    const active = id === selected, color = colors[agents.indexOf(id)%colors.length];
+    const goal = goals[id], point = frame.p[id], x = tx(point[0]), y = ty(point[1]);
+    const radius = active ? 7 : compact ? 3.5 : 4.5;
+    markers.push({id,x,y});
+    g.strokeStyle = color; g.lineWidth = 1.3;
+    g.strokeRect(tx(goal[0])-3,ty(goal[1])-3,6,6);
+    g.globalAlpha = active ? 1 : 0.56;
+    g.lineWidth = active ? 2.5 : 1.3;
+    g.beginPath();
+    for (let i = 0; i <= index; i++) {
+      const p = frames[i].p[id];
+      g.lineTo(tx(p[0]),ty(p[1]));
+    }
+    g.stroke(); g.globalAlpha = 1;
+    const target = frame.pilots[id]?.target;
+    if (active && target) {
+      g.setLineDash([4,4]);
+      stroke(x,y,tx(target[0]),ty(target[1]),color,1.4);
+      g.setLineDash([]);
+    }
+    circle(x,y,radius+1.8,"white"); circle(x,y,radius,color);
+    if (active || (!compact && agents.length <= 10)) {
+      const textX = x + (x > tx(right)-(compact ? 42 : 25) ? -15 : 15);
+      g.lineWidth = 3; g.strokeStyle = "white"; g.strokeText(id,textX,y-7);
+      g.fillStyle = color; g.fillText(id,textX,y-7);
+    }
+  }
+  g.restore();
+}
+
+function drawStrip() {
+  const [g,w,h] = context("strip"), base = h-18;
+  const x = t => 2 + t * (w-4) / (summary.duration || 1);
+  const y = v => base - Math.max(0,v) * (base-5) / maxClearance;
+  const cursor = x(frames[index].time);
+  g.strokeStyle = "#167a74"; g.lineWidth = 1.6; g.fillStyle = "#e3f3ef";
+  let first = null;
+  for (let i = 0; i <= frames.length; i++) {
+    if (Number.isFinite(clearance[i])) {
+      if (first === null) {
+        first = x(frames[i].time);
+        g.beginPath();
+      }
+      g.lineTo(x(frames[i].time),y(clearance[i]));
+    } else if (first !== null) {
+      g.stroke();
+      g.lineTo(x(frames[i-1].time),base); g.lineTo(first,base); g.fill();
+      first = null;
+    }
+  }
+  g.strokeStyle = "#203f56";
+  g.beginPath(); g.moveTo(cursor,1); g.lineTo(cursor,base+1); g.stroke();
+  if (Number.isFinite(clearance[index])) {
+    g.fillStyle = "#076e69";
+    g.beginPath(); g.arc(cursor,y(clearance[index]),3.5,0,Math.PI*2); g.fill();
+  }
+  g.fillStyle = "#50697b";
+  g.fillText("0 s",2,h-2);
+  g.textAlign = "right";
+  g.fillText(show(summary.duration,2,"s"),w-2,h-2);
+}
+
+function seek(i) {
+  index = Math.max(0,Math.min(end,i));
+  $("timeline").value = index;
+  $("prev").disabled = index === 0;
+  $("next").disabled = index === end;
+  const frame = frames[index], id = $("unit").value, pilot = frame.pilots[id] || {};
+  drawMap(frame,id);
+  drawStrip();
+  $("margin").textContent = show(frame.clearance,3,"m");
+  $("stamp").textContent = show(frame.time) + " / " + show(summary.duration,2,"s");
+  $("timeline").setAttribute("aria-valuetext",show(frame.time,2,"seconds"));
+  const entries = [
+    ["Flight phase",phases[pilot.phase] || (pilot.phase ? label(pilot.phase) : "Initial state")],
+    ["Altitude",show(frame.p[id][2],2,"m")], ["Speed limit",show(pilot.cap,2,"m/s")],
+    ["Min. barrier value h",show(pilot.h,3)], ["Max. constraint slack",show(pilot.slack,3,"m")],
+    ["Acceleration correction",show(pilot.correction,3,"m/s²")],
+    ["Planner",label(pilot.plan)], ["Safety filter",label(pilot.filter)]
+  ];
+  $("diagnostics").replaceChildren();
+  for (const [name,value] of entries) {
+    add($("diagnostics"),"dt",name);
+    add($("diagnostics"),"dd",value);
+  }
+  for (const button of $("events").children) {
+    if (button.dataset.frame === String(index)) button.setAttribute("aria-current","true");
+    else button.removeAttribute("aria-current");
+  }
+}
+
+function frameAt(time) {
+  const i = frames.findIndex(frame => frame.time >= time - 1e-8);
+  return i < 0 ? end : i;
+}
+
+function showEvents() {
+  const list = $("events");
+  list.replaceChildren();
+  for (const event of events) {
+    if ($("scope").selectedIndex && event.subject !== $("unit").value) continue;
+    const button = add(list,"button","");
+    button.className = "event";
+    const frame = frameAt(event.time);
+    button.dataset.frame = frame;
+    if (frame === index) button.setAttribute("aria-current","true");
+    const title = eventNames[event.kind] || label(event.kind);
+    add(button,"strong",event.subject + " → " + event.object + " · " + title);
+    add(button,"time",show(event.time,2,"s"));
+    const route = endpoints[event.endpoint] || (event.endpoint ? label(event.endpoint) : "No dispatch");
+    add(button,"small",route + " · Protection delay " + show(event.protect_ms,0,"ms"));
+    button.onclick = () => {
+      pause();
+      $("unit").value = event.subject;
+      seek(frame);
+    };
+  }
+  if (!list.children.length) add(list,"small","No events match this selection.");
+}
+
+function pause() {
+  playing = false;
+  cancelAnimationFrame(request);
+  $("play").textContent = "Play";
+}
+
+function advance(now) {
+  if (!playing) return;
+  elapsed += (now-lastTime)*parseFloat($("rate").value)/1000;
+  lastTime = now;
+  let next = index;
+  while (next < end && frames[next+1].time <= elapsed) next++;
+  if (next !== index) seek(next);
+  if (next === end) pause();
+  else request = requestAnimationFrame(advance);
+}
+
+$("timeline").max = end;
+$("play").disabled = end === 0;
+$("play").onclick = () => {
+  if (playing) return pause();
+  if (index === end) seek(0);
+  lastTime = performance.now();
+  elapsed = frames[index].time;
+  playing = true;
+  $("play").textContent = "Pause";
+  request = requestAnimationFrame(advance);
+};
+$("unit").onchange = () => { showEvents(); seek(index); };
+$("scope").onchange = showEvents;
+$("timeline").oninput = e => { pause(); seek(Number(e.target.value)); };
+$("prev").onclick = () => { pause(); seek(index-1); };
+$("next").onclick = () => { pause(); seek(index+1); };
+$("strip").onclick = e => {
+  pause();
+  seek(frameAt(summary.duration * e.offsetX / e.target.clientWidth));
+};
+$("flight").onclick = e => {
+  const distance = marker => Math.hypot(e.offsetX-marker.x,e.offsetY-marker.y);
+  const nearest = markers.slice().sort((a,b) => distance(a)-distance(b))[0];
+  if (nearest && distance(nearest) < 15) {
+    $("unit").value = nearest.id;
+    showEvents();
+    seek(index);
+  }
+};
+$("flight").onpointermove = e => {
+  const over = markers.some(m => Math.hypot(e.offsetX-m.x,e.offsetY-m.y) < 15);
+  $("flight").style.cursor = over ? "pointer" : "default";
+};
+window.addEventListener("resize", () => seek(index));
+showEvents();
+seek(index);
+</script>
+</body>
+</html>

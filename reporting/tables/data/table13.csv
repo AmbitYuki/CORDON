@@ -1,0 +1,11 @@
+backbone,variant,sr_pct,sr_pct_sd,cr_pct,cr_pct_sd,coverage_pct,coverage_pct_sd,dmr_pct,dmr_pct_sd,invalid_pct,invalid_pct_sd
+Qwen2.5-7B / 1.5B,cordon,84.5,5.1,1.0,1.4,89.0,0.4,4.6,0.6,11.5,0.9
+Qwen2.5-7B / 1.5B,semfilter_llm,44.0,4.2,33.5,1.4,,,,,,
+Qwen2.5-14B / 3B,cordon,87.5,5.0,0.5,1.1,89.5,0.5,3.8,0.8,7.8,0.3
+Qwen2.5-14B / 3B,semfilter_llm,52.0,6.5,27.0,3.3,,,,,,
+Qwen2.5-32B / 7B,cordon,90.5,1.1,0.5,1.1,90.4,2.0,3.1,0.2,4.2,0.3
+Qwen2.5-32B / 7B,semfilter_llm,59.5,4.1,21.5,2.9,,,,,,
+Llama-3.1-8B / 8B,cordon,85.0,4.0,1.0,1.4,89.0,0.5,5.2,0.9,9.6,1.6
+Llama-3.1-8B / 8B,semfilter_llm,46.5,3.8,31.0,4.2,,,,,,
+Llama-3.1-70B / 8B,cordon,91.0,2.9,0.5,1.1,90.6,0.4,3.4,0.6,3.1,0.3
+Llama-3.1-70B / 8B,semfilter_llm,62.0,3.3,19.5,3.3,,,,,,

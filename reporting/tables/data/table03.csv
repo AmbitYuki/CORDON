@@ -1,0 +1,7 @@
+scenario,name,n,buildings,ground,intruders,gates,gusts,randomization
+S1,Static,5,2-4,,,,,"Building position and yaw, landing offset"
+S2,Traffic,6,1-2,1-3,,,,Ground speed 0.8-2.0 m/s and crossing phase
+S3,Intruder,6,1-2,,1,,,Speed 1.2-2.2 m/s and bearing within 45 degrees of nominal
+S4,Gates,8,1-2,,,2,,Opening 1.6-2.2 m across and gate yaw
+S5,Gust,6,1-2,,,,1-2,Acceleration 2-4 m/s^2 and gust region size
+S6,Mixed,8,3,1,1,2,1,Joint variation of all five factors
